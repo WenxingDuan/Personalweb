@@ -39,7 +39,7 @@ body {
    --accent: #12a2a8;
    --accent-2: #f2a1c0;
    --accent-soft: rgba(18, 162, 168, .12);
-   --about-link: #f2a1c0;
+   --about-link: var(--accent);
    --shadow-soft: 0 18px 50px rgba(18, 30, 36, .12);
    --about-overlap: 28px;
 }
@@ -262,6 +262,7 @@ ul#nav li.current a { color: var(--accent); text-decoration: underline; text-und
 /* ------------------------------------------------------------------ */
 
 #about {
+   --focus-ring: var(--accent);
    position: relative;
    background: linear-gradient(180deg, #080a0c 0%, #101113 52%, #202020 100%);
    margin-top: calc(-1 * var(--about-overlap));
@@ -1193,7 +1194,7 @@ footer .social-links a {
 
 /* Keep focus visible on both light and dark sections, including clipped cards. */
 a:focus-visible, button:focus-visible, [tabindex="-1"]:focus-visible {
-   outline: 3px solid #b44572;
+   outline: 3px solid var(--focus-ring, #b44572);
    outline-offset: 4px;
 }
 .portfolio-item a:focus-visible { outline-offset: -5px; }
